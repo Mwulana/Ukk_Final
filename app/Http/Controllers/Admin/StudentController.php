@@ -27,15 +27,6 @@ class StudentController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'nis' => ['required', 'string', 'unique:students,nis'],
-            'name' => ['required', 'string', 'max:255'],
-            'class' => ['required', 'string', 'max:255'],
-        ]);
-
-        Student::create($validated);
-
-        return redirect()->route('admin.students.index')->with('message', 'Siswa berhasil ditambahkan.');
     }
 
     public function edit(Student $student): Response
